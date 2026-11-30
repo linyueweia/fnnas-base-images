@@ -50,6 +50,9 @@ jobs:
     if: github.event_name == 'workflow_dispatch' || startsWith(github.event.release.tag_name, 'src-')
     runs-on: ubuntu-24.04
     timeout-minutes: 120
+    # gh CLI 在整个 job 内都要能调用（Resolve inputs 读 release 资产名 / 列 tag）
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
